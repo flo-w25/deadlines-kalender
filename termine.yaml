@@ -4,79 +4,448 @@ calendar:
   default_reminders_days: [14, 2]
 
 events:
-  # --- Information Systems Konferenzen (Daten aus der bisherigen Recherche) ---
-  - title: "HICSS-60 Konferenz"
+  # =========================================================================
+  # INFORMATION SYSTEMS KONFERENZEN
+  # =========================================================================
+
+  # --- HICSS-60 (2027) & HICSS-61-Zyklus (2027/28) ---
+  - title: "HICSS-60 Konferenz (Hawaii)"
     start_date: "2027-01-05"
     end_date: "2027-01-08"
     category: "Konferenz"
     url: "https://hicss.hawaii.edu/"
+    description: "Hilton Waikoloa Village, Big Island. Minitrack-Chair-Meeting am 05.01. um 17:00 HST."
 
-  - title: "WI 2027: Full/Short Paper Deadline"
-    start_date: "2027-03-04"
+  - title: "HICSS-61: Einreichungssystem öffnet (wiederkehrend)"
+    start_date: "2027-04-15"
     category: "Konferenz"
-    url: "https://wi2027.wirtschaftsinformatik.de/einreichung/fristen/"
-    description: "Uhrzeit und Zeitzone bei Bedarf direkt auf der Fristenseite prüfen."
+    reminders_days: [7]
+    url: "https://hicss.hawaii.edu/authors/"
+    description: "Jahreszahl steht auf der Autorenseite nicht explizit – im Frühjahr gegenprüfen."
+
+  - title: "HICSS-61: Full Paper Submission Deadline"
+    start_date: "2027-06-15"
+    deadline_time: "23:59"
+    timezone: "HST"
+    category: "Konferenz"
+    url: "https://hicss.hawaii.edu/authors/"
+    description: "Wiederkehrende HICSS-Frist (15. Juni, 23:59 HST) – bitte auf der Website gegenprüfen."
+
+  - title: "HICSS-61: Decision Notification"
+    start_date: "2027-08-17"
+    deadline_time: "23:59"
+    timezone: "HST"
+    category: "Konferenz"
+    reminders_days: [2]
+    url: "https://hicss.hawaii.edu/authors/"
+    description: "Wiederkehrende HICSS-Frist (17. August, 23:59 HST) – bitte auf der Website gegenprüfen."
+
+  - title: "HICSS-61: Resubmission (Conditionally Accepted)"
+    start_date: "2027-09-04"
+    deadline_time: "23:59"
+    timezone: "HST"
+    category: "Konferenz"
+    url: "https://hicss.hawaii.edu/authors/"
+    description: "Wiederkehrende HICSS-Frist (4. September, 23:59 HST) – bitte gegenprüfen."
+
+  - title: "HICSS-61: Final Manuscript (Camera-Ready)"
+    start_date: "2027-09-22"
+    deadline_time: "23:59"
+    timezone: "HST"
+    category: "Konferenz"
+    url: "https://hicss.hawaii.edu/authors/"
+    description: "Wiederkehrende HICSS-Frist (22. September, 23:59 HST) – bitte gegenprüfen."
+
+  - title: "HICSS-61: Author Registration Deadline"
+    start_date: "2027-10-01"
+    category: "Konferenz"
+    url: "https://hicss.hawaii.edu/authors/"
+    description: "Wiederkehrende HICSS-Frist (1. Oktober) – bitte gegenprüfen."
+
+  # --- ECIS 2027 (Luxemburg) ---
+  - title: "ECIS 2027: Paper Acceptance Notification"
+    start_date: "2027-02-01"
+    category: "Konferenz"
+    reminders_days: [2]
+    url: "https://ecis2027.uni.lu/important-dates/"
+
+  - title: "ECIS 2027: Doctoral / JFC / Mid-Career Consortium Bewerbung"
+    start_date: "2027-02-17"
+    deadline_time: "23:59"
+    timezone: "CET"
+    category: "Konferenz"
+    url: "https://ecis2027.uni.lu/important-dates/"
+    description: "Gilt für Doctoral Consortium Nominations sowie Junior Faculty & Mid-Career Consortium."
+
+  - title: "ECIS 2027: TREO / Debate & Provocations / Panel Deadline"
+    start_date: "2027-02-17"
+    deadline_time: "23:59"
+    timezone: "CET"
+    category: "Konferenz"
+    url: "https://ecis2027.uni.lu/important-dates/"
+
+  - title: "ECIS 2027: Notification (Consortia)"
+    start_date: "2027-03-01"
+    category: "Konferenz"
+    reminders_days: [1]
+    url: "https://ecis2027.uni.lu/important-dates/"
+
+  - title: "ECIS 2027: Notification (TREO / Debate / Panels)"
+    start_date: "2027-03-15"
+    category: "Konferenz"
+    reminders_days: [1]
+    url: "https://ecis2027.uni.lu/important-dates/"
+
+  - title: "ECIS 2027: Doctoral Consortium (Luxemburg)"
+    start_date: "2027-05-21"
+    end_date: "2027-05-23"
+    category: "Konferenz"
+    url: "https://ecis2027.uni.lu/"
+    description: "Pre-Conference (Workshops am Sonntag, 23.05.2027)."
+
+  - title: "ECIS 2027: Workshops (Luxemburg)"
+    start_date: "2027-05-23"
+    category: "Konferenz"
+    reminders_days: [7, 1]
+    url: "https://ecis2027.uni.lu/call-for-submissions/"
 
   - title: "ECIS 2027 Konferenz (Luxemburg)"
     start_date: "2027-05-24"
     end_date: "2027-05-26"
     category: "Konferenz"
     url: "https://ecis2027.uni.lu/"
+    description: "European Convention Center Luxembourg (ECCL)."
+
+  # --- PACIS 2027 (Auckland) ---
+  - title: "PACIS 2027: Paper Submission Deadline"
+    start_date: "2027-03-01"
+    category: "Konferenz"
+    url: "https://pacis2027.aisconferences.org/submissions/call-for-papers/"
+    description: "Achtung: Keine Uhrzeit/Zeitzone im CFP angegeben – unbedingt vorher im System prüfen (Auckland = NZDT/UTC+13 im März)."
+
+  - title: "PACIS 2027: Authors Notified"
+    start_date: "2027-04-30"
+    category: "Konferenz"
+    reminders_days: [2]
+    url: "https://pacis2027.aisconferences.org/submissions/call-for-papers/"
+
+  - title: "PACIS 2027: TREO Submission Deadline"
+    start_date: "2027-05-07"
+    category: "Konferenz"
+    url: "https://pacis2027.aisconferences.org/submissions/call-for-papers/"
+
+  - title: "PACIS 2027: Camera-Ready Paper Deadline"
+    start_date: "2027-05-14"
+    category: "Konferenz"
+    url: "https://pacis2027.aisconferences.org/submissions/call-for-papers/"
+
+  - title: "PACIS 2027: Final Paper/TREO Acceptance"
+    start_date: "2027-05-24"
+    category: "Konferenz"
+    reminders_days: [1]
+    url: "https://pacis2027.aisconferences.org/submissions/call-for-papers/"
+
+  - title: "PACIS 2027: Earlybird & Presenter Registration Closes"
+    start_date: "2027-06-01"
+    category: "Konferenz"
+    url: "https://pacis2027.aisconferences.org/submissions/call-for-papers/"
+
+  - title: "PACIS 2027: Final Programme Available"
+    start_date: "2027-06-07"
+    category: "Konferenz"
+    reminders_days: [1]
+    url: "https://pacis2027.aisconferences.org/submissions/call-for-papers/"
 
   - title: "PACIS 2027 Konferenz (Auckland)"
     start_date: "2027-07-05"
     end_date: "2027-07-09"
     category: "Konferenz"
-    url: "https://pacis2027.aisconferences.org/submissions/call-for-papers/"
+    url: "https://pacis2027.aisconferences.org/"
+    description: "University of Auckland, Neuseeland (NZST, UTC+12)."
+
+  # --- AMCIS 2027 (São Paulo) ---
+  - title: "AMCIS 2027: Manuscript Submissions Begin"
+    start_date: "2027-01-04"
+    category: "Konferenz"
+    reminders_days: [2]
+    url: "https://amcis2027.aisconferences.org/submissions/call-for-papers/"
+
+  - title: "AMCIS 2027: TREO/Panel/PDS/Workshop Submissions Begin"
+    start_date: "2027-02-18"
+    category: "Konferenz"
+    reminders_days: [2]
+    url: "https://amcis2027.aisconferences.org/submissions/call-for-papers/"
+
+  - title: "AMCIS 2027: Full & ERF Paper Deadline"
+    start_date: "2027-03-01"
+    deadline_time: "21:00"
+    timezone: "MEZ"
+    category: "Konferenz"
+    url: "https://amcis2027.aisconferences.org/submissions/call-for-papers/"
+    description: "Offiziell: 01.03.2027, 17:00 BRT (UTC-3). Umgerechnet auf deutsche Zeit (MEZ)."
+
+  - title: "AMCIS 2027: Acceptance Notification (Full & ERF)"
+    start_date: "2027-04-18"
+    category: "Konferenz"
+    reminders_days: [2]
+    url: "https://amcis2027.aisconferences.org/submissions/call-for-papers/"
+
+  - title: "AMCIS 2027: Camera-Ready (Full & ERF)"
+    start_date: "2027-04-30"
+    deadline_time: "22:00"
+    timezone: "MESZ"
+    category: "Konferenz"
+    url: "https://amcis2027.aisconferences.org/submissions/call-for-papers/"
+    description: "Offiziell: 30.04.2027, 17:00 BRT (UTC-3). Umgerechnet auf deutsche Zeit (MESZ)."
+
+  - title: "AMCIS 2027: Final Acceptance Notification (Full & ERF)"
+    start_date: "2027-05-04"
+    category: "Konferenz"
+    reminders_days: [1]
+    url: "https://amcis2027.aisconferences.org/submissions/call-for-papers/"
+
+  - title: "AMCIS 2027: TREO/Panel/PDS/Workshop Deadline"
+    start_date: "2027-05-07"
+    deadline_time: "22:00"
+    timezone: "MESZ"
+    category: "Konferenz"
+    url: "https://amcis2027.aisconferences.org/submissions/call-for-papers/"
+    description: "Offiziell: 07.05.2027, 17:00 BRT (UTC-3). Umgerechnet auf deutsche Zeit (MESZ)."
+
+  - title: "AMCIS 2027: Notification (TREO/Panel/PDS/Workshop)"
+    start_date: "2027-05-19"
+    category: "Konferenz"
+    reminders_days: [1]
+    url: "https://amcis2027.aisconferences.org/submissions/call-for-papers/"
+
+  - title: "AMCIS 2027: Camera-Ready (TREO/Panel/PDS)"
+    start_date: "2027-05-24"
+    deadline_time: "22:00"
+    timezone: "MESZ"
+    category: "Konferenz"
+    url: "https://amcis2027.aisconferences.org/submissions/call-for-papers/"
+    description: "Offiziell: 24.05.2027, 17:00 BRT (UTC-3). Umgerechnet auf deutsche Zeit (MESZ)."
 
   - title: "AMCIS 2027 Konferenz (São Paulo)"
     start_date: "2027-07-28"
     end_date: "2027-07-30"
     category: "Konferenz"
-    url: "https://amcis2027.aisconferences.org/submissions/call-for-papers/"
+    url: "https://amcis2027.aisconferences.org/"
+    description: "100 % Präsenzkonferenz in São Paulo, Brasilien."
+
+  # --- WI 2027 (Karlsruhe) ---
+  - title: "WI 2027: Full/Short Paper Deadline"
+    start_date: "2027-03-04"
+    deadline_time: "23:59"
+    timezone: "MEZ"
+    category: "Konferenz"
+    url: "https://wi2027.wirtschaftsinformatik.de/einreichung/submission-guidelines/"
+
+  - title: "WI 2027: Student Track Deadline"
+    start_date: "2027-04-09"
+    category: "Konferenz"
+    url: "https://wi2027.wirtschaftsinformatik.de/einreichung/fristen/"
+
+  - title: "WI 2027: Doctoral Consortium Kurzfassung"
+    start_date: "2027-06-01"
+    category: "Konferenz"
+    url: "https://wi2027.wirtschaftsinformatik.de/einreichung/fristen/"
+
+  - title: "WI 2027: Rückmeldung Full/Short Papers & Student Track"
+    start_date: "2027-06-04"
+    category: "Konferenz"
+    reminders_days: [2]
+    url: "https://wi2027.wirtschaftsinformatik.de/einreichung/fristen/"
+
+  - title: "WI 2027: Demos Einreichung"
+    start_date: "2027-06-04"
+    category: "Konferenz"
+    url: "https://wi2027.wirtschaftsinformatik.de/einreichung/fristen/"
+
+  - title: "WI 2027: Entscheidung Student Track & DC-Annahme"
+    start_date: "2027-06-25"
+    category: "Konferenz"
+    reminders_days: [2]
+    url: "https://wi2027.wirtschaftsinformatik.de/einreichung/fristen/"
+
+  - title: "WI 2027: Research Spotlights Einreichung"
+    start_date: "2027-06-25"
+    category: "Konferenz"
+    url: "https://wi2027.wirtschaftsinformatik.de/einreichung/fristen/"
+
+  - title: "WI 2027: Entscheidung Full/Short Papers & Demos"
+    start_date: "2027-07-07"
+    category: "Konferenz"
+    reminders_days: [2]
+    url: "https://wi2027.wirtschaftsinformatik.de/einreichung/fristen/"
+
+  - title: "WI 2027: Entscheidung Research Spotlights"
+    start_date: "2027-07-30"
+    category: "Konferenz"
+    reminders_days: [1]
+    url: "https://wi2027.wirtschaftsinformatik.de/einreichung/fristen/"
+
+  - title: "WI 2027: Doctoral Consortium Langfassung"
+    start_date: "2027-08-25"
+    category: "Konferenz"
+    url: "https://wi2027.wirtschaftsinformatik.de/einreichung/fristen/"
 
   - title: "WI 2027 Konferenz (Karlsruhe)"
     start_date: "2027-09-12"
     end_date: "2027-09-16"
     category: "Konferenz"
-    url: "https://wi2027.wirtschaftsinformatik.de/einreichung/fristen/"
+    url: "https://wi2027.wirtschaftsinformatik.de/"
+    description: "22. Internationale Tagung Wirtschaftsinformatik am KIT (laut FB WI: 12.09. 15:35 – 16.09. 18:30)."
 
+  # --- ICIS 2027 (Orlando) ---
   - title: "ICIS 2027 Konferenz (Orlando)"
     start_date: "2027-12-12"
     end_date: "2027-12-15"
     category: "Konferenz"
     url: "https://icis2027.aisconferences.org/"
 
-  # --- Vorlagen zum Auskommentieren (Datum/Uhrzeit vorab selbst prüfen!) ---
-  # - title: "ICIS 2027: Full Paper Deadline"
-  #   start_date: "2027-05-01"
-  #   deadline_time: "23:59"        # Immer in Anführungszeichen setzen
-  #   timezone: "AoE"               # AoE, HST, UTC, MEZ, MESZ, CET, CEST, EST, PST ...
-  #   category: "Konferenz"
-  #   url: "https://icis2027.aisconferences.org/"
-  #
-  # - title: "HICSS-61: Paper Deadline"
-  #   start_date: "2027-06-15"      # Üblicherweise 15. Juni – bitte auf hicss.hawaii.edu/authors/ prüfen
-  #   deadline_time: "23:59"
-  #   timezone: "HST"
-  #   category: "Konferenz"
-  #   url: "https://hicss.hawaii.edu/authors/"
-  #
-  # - title: "Uni Bamberg: Vorlesungszeit SoSe 2027"
-  #   start_date: "2027-04-XX"      # Von der Uni-Seite übernehmen
-  #   end_date: "2027-07-XX"
-  #   category: "Uni Bamberg"
-  #   reminders_days: [7, 1]
-  #   url: "https://www.uni-bamberg.de/studium/im-studium/studienorganisation/vorlesungszeiten/"
-  #
-  # - title: "Uni Bamberg: Prüfungsanmeldung"
-  #   start_date: "2027-0X-XX"
-  #   category: "Uni Bamberg"
-  #   reminders_days: [14, 3, 1]
-  #   url: "https://www.uni-bamberg.de/pruefungsamt/anmeldung-zu-zentralen-pruefungen/"
-  #
-  # - title: "ISHANDS: Seminar / Termin"
-  #   start_date: "2027-0X-XX"
-  #   category: "ISHANDS"
-  #   reminders_days: [7, 1]
-  #   url: "https://www.uni-bamberg.de/ishands/"
+  # =========================================================================
+  # OTTO-FRIEDRICH-UNIVERSITÄT BAMBERG
+  # =========================================================================
+
+  # --- Wintersemester 2026/27 (Rest) ---
+  - title: "Uni Bamberg: Vorlesungsfrei (Weihnachten)"
+    start_date: "2026-12-23"
+    end_date: "2027-01-06"
+    category: "Uni Bamberg"
+    reminders_days: [7]
+    url: "https://www.uni-bamberg.de/fileadmin/studierendenkanzlei/dateien/Daten_der_Semester/Fristen_und_Termine_WiSe_2026-2027_barrierearm.pdf"
+    description: "23.12.2026 universitätsbestimmt, 24.12.2026–06.01.2027 Weihnachtsferien."
+
+  - title: "Uni Bamberg: FlexNow Dezentrale Prüfungen (An- & Abmeldung)"
+    start_date: "2027-01-11"
+    end_date: "2027-01-25"
+    category: "Uni Bamberg"
+    reminders_days: [7, 1]
+    url: "https://www.uni-bamberg.de/pruefungsamt/anmeldung-zu-dezentralen-pruefungen/"
+    description: "Start 11.01.2027 ab 10:00 Uhr, Fristende 25.01.2027 um 23:59 MEZ (Hausarbeiten, Referate, Portfolios)."
+
+  - title: "Uni Bamberg: Abmeldefrist Zentrale Prüfungen WiSe 26/27"
+    start_date: "2027-01-25"
+    deadline_time: "23:59"
+    timezone: "MEZ"
+    category: "Uni Bamberg"
+    reminders_days: [7, 2]
+    url: "https://www.uni-bamberg.de/pruefungsamt/anmeldung-zu-zentralen-pruefungen/"
+
+  - title: "Uni Bamberg: Rückmeldung SoSe 2027"
+    start_date: "2027-01-11"
+    end_date: "2027-01-29"
+    category: "Uni Bamberg"
+    reminders_days: [7, 2]
+    url: "https://www.uni-bamberg.de/fileadmin/studierendenkanzlei/dateien/Daten_der_Semester/Fristen_und_Termine_SoSe_2027.pdf"
+
+  - title: "Uni Bamberg: Ende Vorlesungszeit WiSe 2026/27"
+    start_date: "2027-02-05"
+    category: "Uni Bamberg"
+    reminders_days: [7, 1]
+    url: "https://www.uni-bamberg.de/studium/im-studium/studienorganisation/vorlesungszeiten/"
+
+  # --- Sommersemester 2027 ---
+  - title: "Uni Bamberg: Erstsemestereinführungstage (EET) SoSe 2027"
+    start_date: "2027-04-05"
+    end_date: "2027-04-09"
+    category: "Uni Bamberg"
+    reminders_days: [7]
+    url: "https://www.uni-bamberg.de/fileadmin/studierendenkanzlei/dateien/Daten_der_Semester/Fristen_und_Termine_SoSe_2027.pdf"
+
+  - title: "Uni Bamberg: Vorlesungszeit SoSe 2027"
+    start_date: "2027-04-12"
+    end_date: "2027-07-16"
+    category: "Uni Bamberg"
+    reminders_days: [7, 1]
+    url: "https://www.uni-bamberg.de/studium/im-studium/studienorganisation/vorlesungszeiten/"
+
+  - title: "Uni Bamberg: Vorlesungsfrei (Christi Himmelfahrt)"
+    start_date: "2027-05-06"
+    category: "Uni Bamberg"
+    reminders_days: [2]
+    url: "https://www.uni-bamberg.de/fileadmin/studierendenkanzlei/dateien/Daten_der_Semester/Fristen_und_Termine_SoSe_2027.pdf"
+
+  - title: "Uni Bamberg: Vorlesungsfrei (Pfingsten)"
+    start_date: "2027-05-17"
+    end_date: "2027-05-18"
+    category: "Uni Bamberg"
+    reminders_days: [2]
+    url: "https://www.uni-bamberg.de/fileadmin/studierendenkanzlei/dateien/Daten_der_Semester/Fristen_und_Termine_SoSe_2027.pdf"
+
+  - title: "Uni Bamberg: Vorlesungsfrei (Fronleichnam + Brückentag)"
+    start_date: "2027-05-27"
+    end_date: "2027-05-28"
+    category: "Uni Bamberg"
+    reminders_days: [2]
+    url: "https://www.uni-bamberg.de/fileadmin/studierendenkanzlei/dateien/Daten_der_Semester/Fristen_und_Termine_SoSe_2027.pdf"
+
+  - title: "Uni Bamberg: Rückmeldung WiSe 2027/28"
+    start_date: "2027-06-14"
+    end_date: "2027-07-02"
+    category: "Uni Bamberg"
+    reminders_days: [7, 2]
+    url: "https://www.uni-bamberg.de/fileadmin/studierendenkanzlei/dateien/Daten_der_Semester/Fristen_und_Termine_SoSe_2027.pdf"
+
+  # --- Wintersemester 2027/28 ---
+  - title: "Uni Bamberg: Erstsemestereinführungstage (EET) WiSe 2027/28"
+    start_date: "2027-10-11"
+    end_date: "2027-10-15"
+    category: "Uni Bamberg"
+    reminders_days: [7]
+    url: "https://www.uni-bamberg.de/fileadmin/studierendenkanzlei/dateien/Daten_der_Semester/Fristen_und_Termine_WiSe_2027-2028_barrierearm_neu.pdf"
+
+  - title: "Uni Bamberg: Vorlesungszeit WiSe 2027/28"
+    start_date: "2027-10-18"
+    end_date: "2028-02-11"
+    category: "Uni Bamberg"
+    reminders_days: [7, 1]
+    url: "https://www.uni-bamberg.de/studium/im-studium/studienorganisation/vorlesungszeiten/"
+
+  - title: "Uni Bamberg: Vorlesungsfrei (Allerheiligen)"
+    start_date: "2027-11-01"
+    category: "Uni Bamberg"
+    reminders_days: [2]
+    url: "https://www.uni-bamberg.de/fileadmin/studierendenkanzlei/dateien/Daten_der_Semester/Fristen_und_Termine_WiSe_2027-2028_barrierearm_neu.pdf"
+
+  - title: "Uni Bamberg: Vorlesungsfrei (Weihnachten)"
+    start_date: "2027-12-23"
+    end_date: "2028-01-06"
+    category: "Uni Bamberg"
+    reminders_days: [7]
+    url: "https://www.uni-bamberg.de/fileadmin/studierendenkanzlei/dateien/Daten_der_Semester/Fristen_und_Termine_WiSe_2027-2028_barrierearm_neu.pdf"
+
+  - title: "Uni Bamberg: Rückmeldung SoSe 2028"
+    start_date: "2028-01-10"
+    end_date: "2028-01-28"
+    category: "Uni Bamberg"
+    reminders_days: [7, 2]
+    url: "https://www.uni-bamberg.de/fileadmin/studierendenkanzlei/dateien/Daten_der_Semester/Fristen_und_Termine_SoSe_2027.pdf"
+
+  - title: "ISHANDS Seminar: Paper Deadline (Digital Transformation)"
+    start_date: "2026-12-22"
+    category: "ISHANDS"
+    reminders_days: [1]
+    url: "https://www.uni-bamberg.de/ishands/studium/bachelor-studium/digital-health-and-digital-technologies-1-1/"
+    description: "Auf der Seite steht widersprüchlich 'Sunday, December 22th' (22.12.2026 ist Dienstag) – 23:55 Uhr VC-Upload."
+  
+  - title: "ISHANDS Blockseminar (Digital Transformation)"
+    start_date: "2027-01-15"
+    end_date: "2027-01-16"
+    category: "ISHANDS"
+    reminders_days: [7, 1]
+    url: "https://www.uni-bamberg.de/ishands/studium/bachelor-studium/digital-health-and-digital-technologies-1-1/"
+    description: "Beginn 10:00 Uhr, Raum GU13/00.28."
+  
+  - title: "Uni Bamberg: Bewerbungsfrist SoSe 2027 (zulassungsbeschränkt)"
+    start_date: "2027-01-15"
+    category: "Uni Bamberg"
+    url: "https://www.uni-bamberg.de/fileadmin/studierendenkanzlei/dateien/Daten_der_Semester/Fristen_und_Termine_SoSe_2027.pdf"
+  
+  - title: "Uni Bamberg: Bewerbungsfrist WiSe 2027/28 (zulassungsbeschränkt)"
+    start_date: "2027-07-15"
+    category: "Uni Bamberg"
+    url: "https://www.uni-bamberg.de/fileadmin/studierendenkanzlei/dateien/Daten_der_Semester/Fristen_und_Termine_WiSe_2027-2028_barrierearm_neu.pdf"
+
+
