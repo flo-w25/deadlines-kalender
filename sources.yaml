@@ -1,0 +1,82 @@
+defaults:
+  reminders_days: [14, 2]
+  max_chars_per_page: 24000
+
+sources:
+  # --- Information Systems Konferenzen ---
+  - id: icis-2027
+    name: ICIS 2027
+    url: https://icis2027.aisconferences.org/
+    category: Konferenz
+    notes: "Wichtig: Konferenzdatum, Submission-Deadlines, Notification, Camera-Ready, Registration"
+
+  - id: ecis-2027
+    name: ECIS 2027
+    url: https://ecis2027.uni.lu/
+    category: Konferenz
+    notes: "Achtung: Universität Luxemburg (Bridging Digital Borders). Konferenzdaten & Deadlines extrahieren."
+
+  - id: amcis-2027
+    name: AMCIS 2027
+    url: https://amcis2027.aisconferences.org/submissions/call-for-papers/
+    category: Konferenz
+
+  - id: pacis-2027
+    name: PACIS 2027
+    url: https://pacis2027.aisconferences.org/submissions/call-for-papers/
+    category: Konferenz
+
+  - id: hicss-authors
+    name: HICSS Deadlines
+    url: https://hicss.hawaii.edu/authors/
+    category: Konferenz
+    notes: "HICSS-Einreichungsfristen gelten jährlich wiederkehrend (oft HST = Hawaii Standard Time). Bitte nächstes relevantes Datum nehmen."
+
+  - id: hicss-main
+    name: HICSS Konferenz
+    url: https://hicss.hawaii.edu/
+    category: Konferenz
+
+  - id: wi-2027
+    name: WI 2027 (Wirtschaftsinformatik)
+    url: https://wi2027.wirtschaftsinformatik.de/einreichung/fristen/
+    category: Konferenz
+
+  - id: ais-events
+    name: AIS Konferenz-Übersicht
+    url: https://aisnet.org/events/
+    category: Konferenz
+    notes: "Nur große IS-Hauptkonferenzen (ICIS, ECIS, AMCIS, PACIS) extrahieren, keine kleinen Webinare."
+
+  # --- Universität Bamberg ---
+  - id: bamberg-vorlesungszeiten
+    name: Uni Bamberg Vorlesungszeiten
+    url: https://www.uni-bamberg.de/studium/im-studium/studienorganisation/vorlesungszeiten/
+    category: Uni Bamberg
+    reminders_days: [7, 1]
+    notes: "Vorlesungszeitraum (Start und Ende bzw. als Mehrtagestermin) der aktuellen und kommenden Semester."
+
+  - id: bamberg-pruefungsanmeldung
+    name: Uni Bamberg Prüfungsanmeldung
+    url: https://www.uni-bamberg.de/pruefungsamt/anmeldung-zu-zentralen-pruefungen/
+    category: Uni Bamberg
+    reminders_days: [14, 3, 1]
+
+  - id: bamberg-pruefungstermine
+    name: Uni Bamberg Prüfungstermine
+    url: https://www.uni-bamberg.de/pruefungsamt/pruefungstermine/
+    category: Uni Bamberg
+    reminders_days: [7]
+
+  - id: bamberg-ishands
+    name: ISHANDS Lehrstuhl
+    url: https://www.uni-bamberg.de/ishands/
+    category: ISHANDS
+    reminders_days: [7, 1]
+    notes: "Nur konkrete kommende Veranstaltungen, Seminartermine oder Fristen extrahieren (keine alten News-Rückblicke)."
+
+  - id: bamberg-ishands-promotion
+    name: ISHANDS Promotion / PhD-Seminar
+    url: https://www.uni-bamberg.de/ishands/studium-lehre/promotion/
+    category: ISHANDS
+    reminders_days: [7, 1]
