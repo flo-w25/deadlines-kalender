@@ -1,0 +1,82 @@
+calendar:
+  name: "IS-Konferenzen & Uni Bamberg"
+  timezone: "Europe/Berlin"
+  default_reminders_days: [14, 2]
+
+events:
+  # --- Information Systems Konferenzen (Daten aus der bisherigen Recherche) ---
+  - title: "HICSS-60 Konferenz"
+    start_date: "2027-01-05"
+    end_date: "2027-01-08"
+    category: "Konferenz"
+    url: "https://hicss.hawaii.edu/"
+
+  - title: "WI 2027: Full/Short Paper Deadline"
+    start_date: "2027-03-04"
+    category: "Konferenz"
+    url: "https://wi2027.wirtschaftsinformatik.de/einreichung/fristen/"
+    description: "Uhrzeit und Zeitzone bei Bedarf direkt auf der Fristenseite prüfen."
+
+  - title: "ECIS 2027 Konferenz (Luxemburg)"
+    start_date: "2027-05-24"
+    end_date: "2027-05-26"
+    category: "Konferenz"
+    url: "https://ecis2027.uni.lu/"
+
+  - title: "PACIS 2027 Konferenz (Auckland)"
+    start_date: "2027-07-05"
+    end_date: "2027-07-09"
+    category: "Konferenz"
+    url: "https://pacis2027.aisconferences.org/submissions/call-for-papers/"
+
+  - title: "AMCIS 2027 Konferenz (São Paulo)"
+    start_date: "2027-07-28"
+    end_date: "2027-07-30"
+    category: "Konferenz"
+    url: "https://amcis2027.aisconferences.org/submissions/call-for-papers/"
+
+  - title: "WI 2027 Konferenz (Karlsruhe)"
+    start_date: "2027-09-12"
+    end_date: "2027-09-16"
+    category: "Konferenz"
+    url: "https://wi2027.wirtschaftsinformatik.de/einreichung/fristen/"
+
+  - title: "ICIS 2027 Konferenz (Orlando)"
+    start_date: "2027-12-12"
+    end_date: "2027-12-15"
+    category: "Konferenz"
+    url: "https://icis2027.aisconferences.org/"
+
+  # --- Vorlagen zum Auskommentieren (Datum/Uhrzeit vorab selbst prüfen!) ---
+  # - title: "ICIS 2027: Full Paper Deadline"
+  #   start_date: "2027-05-01"
+  #   deadline_time: "23:59"        # Immer in Anführungszeichen setzen
+  #   timezone: "AoE"               # AoE, HST, UTC, MEZ, MESZ, CET, CEST, EST, PST ...
+  #   category: "Konferenz"
+  #   url: "https://icis2027.aisconferences.org/"
+  #
+  # - title: "HICSS-61: Paper Deadline"
+  #   start_date: "2027-06-15"      # Üblicherweise 15. Juni – bitte auf hicss.hawaii.edu/authors/ prüfen
+  #   deadline_time: "23:59"
+  #   timezone: "HST"
+  #   category: "Konferenz"
+  #   url: "https://hicss.hawaii.edu/authors/"
+  #
+  # - title: "Uni Bamberg: Vorlesungszeit SoSe 2027"
+  #   start_date: "2027-04-XX"      # Von der Uni-Seite übernehmen
+  #   end_date: "2027-07-XX"
+  #   category: "Uni Bamberg"
+  #   reminders_days: [7, 1]
+  #   url: "https://www.uni-bamberg.de/studium/im-studium/studienorganisation/vorlesungszeiten/"
+  #
+  # - title: "Uni Bamberg: Prüfungsanmeldung"
+  #   start_date: "2027-0X-XX"
+  #   category: "Uni Bamberg"
+  #   reminders_days: [14, 3, 1]
+  #   url: "https://www.uni-bamberg.de/pruefungsamt/anmeldung-zu-zentralen-pruefungen/"
+  #
+  # - title: "ISHANDS: Seminar / Termin"
+  #   start_date: "2027-0X-XX"
+  #   category: "ISHANDS"
+  #   reminders_days: [7, 1]
+  #   url: "https://www.uni-bamberg.de/ishands/"
