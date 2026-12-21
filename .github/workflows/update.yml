@@ -17,6 +17,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Repository auschecken
         uses: actions/checkout@v4
@@ -34,7 +35,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL || 'openrouter/free' }}
           FORCE_REFRESH: ${{ github.event.inputs.force_refresh || 'false' }}
-        run: python scripts/update_calendar.py
+        run: python -u scripts/update_calendar.py
 
       - name: Änderungen committen und pushen
         run: |

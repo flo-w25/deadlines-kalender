@@ -24,7 +24,8 @@ ICS_FILE = ROOT / "docs" / "kalender.ics"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 BERLIN_TZ = ZoneInfo("Europe/Berlin")
 MAX_API_CALLS_PER_RUN = int(os.environ.get("MAX_API_CALLS", "25"))
-SLEEP_BETWEEN_CALLS = 4.0
+SLEEP_BETWEEN_CALLS = 3.2
+API_TIMEOUT_SECONDS = 45
 FORCE_REFRESH = os.environ.get("FORCE_REFRESH", "").lower() in {"1", "true", "yes"}
 
 USER_AGENT = (
@@ -53,6 +54,10 @@ TIMEZONE_MAP = {
 }
 
 
+def log(msg: str) -> None:
+    print(msg, flush=True)
+
+
 def load_json(path: Path, default):
     if not path.exists():
         return default
@@ -70,7 +75,7 @@ def save_json(path: Path, data) -> None:
 
 
 def fetch_page_text(url: str, max_chars: int) -> str:
-    resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=30)
+    resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=20)
     resp.raise_for_status()
     content_type = resp.headers.get("Content-Type", "").lower()
 
@@ -103,7 +108,7 @@ def extract_json_payload(raw_text: str):
     return json.loads(match.group(1))
 
 
-def call_openrouter(source: dict, text: str, api_key: str, model: str) -> list[dict]:
+def call_openrouter(source: dict, text: str, api_key: str, model: str) -> tuple[list[dict], str]:
     today_str = date.today().isoformat()
     notes = source.get("notes", "")
     system_prompt = (
@@ -152,24 +157,39 @@ Seitentext:
     payload = {
         "model": model,
         "temperature": 0,
-        "max_tokens": 4096,
+        "max_tokens": 3000,
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
     }
 
-    resp = requests.post(OPENROUTER_URL, headers=headers, json=payload, timeout=90)
-    resp.raise_for_status()
+    resp = requests.post(
+        OPENROUTER_URL,
+        headers=headers,
+        json=payload,
+        timeout=API_TIMEOUT_SECONDS,
+    )
+    if resp.status_code in {401, 403}:
+        log(f"  [FEHLER] OpenRouter HTTP {resp.status_code} (Key/Berechtigung prüfen): {resp.text[:300]}")
+        sys.exit(1)
+    if not resp.ok:
+        raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:300]}")
+
     data = resp.json()
-    content = data["choices"][0]["message"].get("content")
+    used_model = data.get("model", model)
+    choices = data.get("choices") or []
+    if not choices:
+        raise ValueError(f"Keine choices in OpenRouter-Antwort: {str(data)[:250]}")
+    content = choices[0].get("message", {}).get("content")
     if not content or not isinstance(content, str):
         raise ValueError("Leere Antwort von OpenRouter")
+
     parsed = extract_json_payload(content)
     if isinstance(parsed, list):
-        return parsed
+        return parsed, used_model
     if isinstance(parsed, dict) and isinstance(parsed.get("events"), list):
-        return parsed["events"]
+        return parsed["events"], used_model
     raise ValueError("Unerwartete JSON-Struktur von OpenRouter")
 
 
@@ -342,10 +362,13 @@ def main() -> None:
     state = load_json(STATE_FILE, {})
     prev_events = load_json(EVENTS_FILE, [])
 
+    log(f"Start: {len(sources)} Quellen | Modell: {model} | FORCE_REFRESH={FORCE_REFRESH}")
+
     all_events: list[dict] = []
     calls_used = 0
+    stop_api = False
 
-    for src in sources:
+    for idx, src in enumerate(sources, start=1):
         sid = src["id"]
         url = src["url"]
         max_chars = src.get("max_chars_per_page", defaults.get("max_chars_per_page", 24000))
@@ -353,31 +376,31 @@ def main() -> None:
         cached_events = cached.get("events", [])
         cached_hash = cached.get("hash")
 
-        print(f"Prüfe {sid}: {url}")
+        log(f"[{idx}/{len(sources)}] Prüfe {sid}: {url}")
         try:
             text = fetch_page_text(url, max_chars=max_chars)
         except Exception as exc:
-            print(f"  [WARN] Abruf fehlgeschlagen ({exc}) – behalte letzten Stand ({len(cached_events)} Termine).")
+            log(f"  [WARN] Abruf fehlgeschlagen ({exc}) – behalte Cache ({len(cached_events)} Termine).")
             all_events.extend(cached_events)
             continue
 
         if len(text) < 80:
-            print(f"  [WARN] Kaum Text gefunden ({len(text)} Zeichen) – behalte letzten Stand.")
+            log(f"  [WARN] Kaum Text gefunden ({len(text)} Zeichen) – behalte Cache.")
             all_events.extend(cached_events)
             continue
 
         page_hash = hashlib.sha256(text.encode("utf-8")).hexdigest()
         if not FORCE_REFRESH and page_hash == cached_hash and cached_events is not None:
-            print(f"  [OK] Unverändert (Hash gleich) – {len(cached_events)} Termine übernommen.")
+            log(f"  [OK] Unverändert (Hash gleich) – {len(cached_events)} Termine übernommen.")
             all_events.extend(cached_events)
             continue
 
         if not api_key:
-            print("  [FEHLER] OPENROUTER_API_KEY fehlt – kann geänderte Seite nicht auswerten.")
+            log("  [FEHLER] OPENROUTER_API_KEY fehlt – kann geänderte Seite nicht auswerten.")
             sys.exit(1)
 
-        if calls_used >= MAX_API_CALLS_PER_RUN:
-            print(f"  [WARN] Tageslimit pro Lauf ({MAX_API_CALLS_PER_RUN}) erreicht – behalte Cache.")
+        if stop_api or calls_used >= MAX_API_CALLS_PER_RUN:
+            log(f"  [WARN] API-Aufrufe gestoppt (Limit/429) – behalte Cache ({len(cached_events)} Termine).")
             all_events.extend(cached_events)
             continue
 
@@ -387,20 +410,33 @@ def main() -> None:
                 if calls_used > 0:
                     time.sleep(SLEEP_BETWEEN_CALLS)
                 calls_used += 1
-                raw = call_openrouter(src, text, api_key, model)
+                t0 = time.monotonic()
+                log(f"  -> OpenRouter-Call #{calls_used} (Versuch {attempt + 1}, {len(text)} Zeichen)...")
+                raw, used_model = call_openrouter(src, text, api_key, model)
+                elapsed = time.monotonic() - t0
                 new_events = normalize_events(raw, src, defaults)
+                log(f"  [OK] Modell={used_model} in {elapsed:.1f}s -> {len(new_events)} Termine")
                 break
             except Exception as exc:
-                print(f"  [WARN] OpenRouter-Versuch {attempt + 1} fehlgeschlagen: {exc}")
-                time.sleep(5)
+                err_str = str(exc)
+                log(f"  [WARN] Versuch {attempt + 1} fehlgeschlagen: {err_str}")
+                if "HTTP 429" in err_str:
+                    if attempt == 0:
+                        log("  -> Rate-Limit erkannt, warte 10s...")
+                        time.sleep(10)
+                    else:
+                        log("  -> Weiterhin HTTP 429 – überspringe weitere API-Calls für diesen Lauf.")
+                        stop_api = True
+                else:
+                    time.sleep(3)
 
         if new_events is None:
-            print(f"  [WARN] Extraktion fehlgeschlagen – behalte Cache ({len(cached_events)} Termine).")
+            log(f"  [WARN] Extraktion fehlgeschlagen – behalte Cache ({len(cached_events)} Termine).")
             all_events.extend(cached_events)
             continue
 
         if len(new_events) == 0 and len(cached_events) >= 2:
-            print(f"  [WARN] Plötzlich 0 Termine (vorher {len(cached_events)}) – Schutz aktiv, behalte Cache.")
+            log(f"  [WARN] Plötzlich 0 Termine (vorher {len(cached_events)}) – Schutz aktiv, behalte Cache.")
             all_events.extend(cached_events)
             continue
 
@@ -409,7 +445,6 @@ def main() -> None:
             "last_updated": datetime.now(timezone.utc).isoformat(),
             "events": new_events,
         }
-        print(f"  [NEU] {len(new_events)} Termine gespeichert.")
         all_events.extend(new_events)
 
     all_events.sort(key=lambda e: (e["start_date"], e["title"].lower()))
@@ -419,9 +454,9 @@ def main() -> None:
     if all_events != prev_events or not ICS_FILE.exists():
         save_json(EVENTS_FILE, all_events)
         ICS_FILE.write_bytes(build_ics(all_events))
-        print(f"Aktualisiert: {len(all_events)} Termine -> docs/kalender.ics (API-Calls: {calls_used})")
+        log(f"Aktualisiert: {len(all_events)} Termine -> docs/kalender.ics (API-Calls: {calls_used})")
     else:
-        print(f"Keine Terminänderung nötig ({len(all_events)} Termine, API-Calls: {calls_used}).")
+        log(f"Keine Terminänderung nötig ({len(all_events)} Termine, API-Calls: {calls_used}).")
 
 
 if __name__ == "__main__":
